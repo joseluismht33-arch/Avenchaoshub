@@ -1,0 +1,179 @@
+-- LocalScript (coloque dentro de StarterPlayerScripts)
+local RunService = game:GetService("RunService")
+-- Este script roda APENAS em Studio para evitar uso em jogos públicos
+if not RunService:IsStudio() then
+    warn("Este script roda apenas em Roblox Studio (apenas para aprendizagem). Abortando.")
+    return
+end
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+-- Cria a GUI com nome Avenchaoshub
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "Avenchaoshub"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame", screenGui)
+frame.Size = UDim2.new(0, 300, 0, 220)
+frame.Position = UDim2.new(0, 20, 0, 20)
+frame.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+frame.BorderSizePixel = 0
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, -10, 0, 30)
+title.Position = UDim2.new(0, 5, 0, 5)
+title.BackgroundTransparency = 1
+title.Text = "Avenchaoshub"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextScaled = true
+title.Font = Enum.Font.SourceSansBold
+
+local info = Instance.new("TextLabel", frame)
+info.Size = UDim2.new(1, -10, 0, 30)
+info.Position = UDim2.new(0, 5, 0, 190)
+info.BackgroundTransparency = 1
+info.Text = "Uso: apenas em Play (Studio)."
+info.TextColor3 = Color3.fromRGB(200, 200, 200)
+info.TextScaled = true
+
+-- Funções de boost (pulo e velocidade)
+local function boostJump()
+    local char = player.Character
+    if not char then return end
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+
+    local originalJump = humanoid.JumpPower
+    humanoid.JumpPower = originalJump + 60
+    info.Text = "Pulo aumentado!"
+    wait(6)
+    if humanoid then
+        humanoid.JumpPower = originalJump
+        info.Text = "Pulo restaurado."
+    end
+end
+
+local function boostSpeed()
+    local char = player.Character
+    if not char then return end
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+
+    local originalSpeed = humanoid.WalkSpeed
+    humanoid.WalkSpeed = originalSpeed + 16
+    info.Text = "Velocidade aumentada!"
+    wait(6)
+    if humanoid then
+        humanoid.WalkSpeed = originalSpeed
+        info.Text = "Velocidade restaurada."
+    end
+end
+
+-- Função para restaurar atributos
+local function resetAttributes()
+    local char = player.Character
+    if not char then return end
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+
+    -- Restaurando atributos para valores padrão
+    humanoid.JumpPower = 50
+    humanoid.WalkSpeed = 16
+    info.Text = "Atributos restaurados!"
+end
+
+-- Função para simular o Rayfield Keyless
+local function toggleRayfield()
+    info.Text = "Rayfield ativado (sem chave)"
+end
+
+-- Função para alternar a visibilidade da GUI
+local function toggleGUI()
+    frame.Visible = not frame.Visible
+end
+
+-- Criando os botões de funcionalidades
+
+-- Botão de aumentar pulo
+local buttonJump = Instance.new("TextButton", frame)
+buttonJump.Size = UDim2.new(1, -10, 0, 40)
+buttonJump.Position = UDim2.new(0, 5, 0, 40)
+buttonJump.Text = "Aumentar pulo por 6s"
+buttonJump.Font = Enum.Font.SourceSans
+buttonJump.TextScaled = true
+buttonJump.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+buttonJump.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Botão de aumentar velocidade
+local buttonSpeed = Instance.new("TextButton", frame)
+buttonSpeed.Size = UDim2.new(1, -10, 0, 40)
+buttonSpeed.Position = UDim2.new(0, 5, 0, 90)
+buttonSpeed.Text = "Aumentar velocidade por 6s"
+buttonSpeed.Font = Enum.Font.SourceSans
+buttonSpeed.TextScaled = true
+buttonSpeed.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+buttonSpeed.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Botão de restaurar atributos
+local buttonReset = Instance.new("TextButton", frame)
+buttonReset.Size = UDim2.new(1, -10, 0, 40)
+buttonReset.Position = UDim2.new(0, 5, 0, 140)
+buttonReset.Text = "Restaurar atributos"
+buttonReset.Font = Enum.Font.SourceSans
+buttonReset.TextScaled = true
+buttonReset.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+buttonReset.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Botão para ativar Rayfield (sem chave)
+local buttonRayfield = Instance.new("TextButton", frame)
+buttonRayfield.Size = UDim2.new(1, -10, 0, 40)
+buttonRayfield.Position = UDim2.new(0, 5, 0, 190)
+buttonRayfield.Text = "Ativar Rayfield (Keyless)"
+buttonRayfield.Font = Enum.Font.SourceSans
+buttonRayfield.TextScaled = true
+buttonRayfield.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+buttonRayfield.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Botão de fechar/abrir a GUI
+local buttonToggle = Instance.new("TextButton", screenGui)
+buttonToggle.Size = UDim2.new(0, 50, 0, 50)
+buttonToggle.Position = UDim2.new(0, 330, 0, 20)
+buttonToggle.Text = "☰"
+buttonToggle.Font = Enum.Font.SourceSans
+buttonToggle.TextScaled = true
+buttonToggle.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+buttonToggle.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Conectar as ações dos botões
+buttonJump.Activated:Connect(function()
+    buttonJump.AutoButtonColor = false
+    buttonJump.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+    boostJump()
+    wait(0.2)
+    buttonJump.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+    buttonJump.AutoButtonColor = true
+end)
+
+buttonSpeed.Activated:Connect(function()
+    buttonSpeed.AutoButtonColor = false
+    buttonSpeed.BackgroundColor3 = Color3.fromRGB(100, 100, 100)
+    boostSpeed()
+    wait(0.2)
+    buttonSpeed.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+    buttonSpeed.AutoButtonColor = true
+end)
+
+buttonReset.Activated:Connect(function()
+    resetAttributes()
+end)
+
+buttonRayfield.Activated:Connect(function()
+    toggleRayfield()
+end)
+
+buttonToggle.Activated:Connect(function()
+    toggleGUI()
+end)
